@@ -1,0 +1,13 @@
+{"id":"ytShortsPipeline","name":"YouTube Shorts Pipeline","active":false,"settings":{"executionOrder":"v1"},"nodes":[
+{"id":"script-form","name":"Script Form","type":"n8n-nodes-base.formTrigger","typeVersion":2.2,"position":[0,0],"webhookId":"yt-script-form","parameters":{"formTitle":"New Short","formFields":{"values":[{"fieldLabel":"Script","fieldType":"textarea","requiredField":true}]},"options":{}}},
+{"id":"config","name":"Config","type":"n8n-nodes-base.set","typeVersion":3.4,"position":[220,0],"parameters":{"assignments":{"assignments":[{"id":"1","name":"folder","value":"C:/youtube","type":"string"},{"id":"2","name":"python","value":"py -3.12","type":"string"}]},"options":{}}},
+{"id":"render","name":"Render","type":"n8n-nodes-base.executeCommand","typeVersion":1,"position":[440,0],"parameters":{"command":"={{ $(\"Config\").item.json.python }} \"{{ $(\"Config\").item.json.folder }}/pipeline.py\" make {{ $execution.id }} {{ $(\"Script Form\").item.json.Script.base64Encode() }}"}},
+{"id":"review","name":"Review","type":"n8n-nodes-base.form","typeVersion":1,"position":[660,0],"webhookId":"yt-review-form","parameters":{"defineForm":"fields","formFields":{"values":[{"fieldLabel":"Decision","fieldType":"dropdown","fieldOptions":{"values":[{"option":"approve"},{"option":"reject"}]},"requiredField":true}]},"options":{"formTitle":"Review your video","formDescription":"=Watch this file, then decide: {{ $json.stdout }}"}}},
+{"id":"record-decision","name":"Record Decision","type":"n8n-nodes-base.executeCommand","typeVersion":1,"position":[880,0],"parameters":{"command":"={{ $(\"Config\").item.json.python }} \"{{ $(\"Config\").item.json.folder }}/pipeline.py\" decide {{ $execution.id }} {{ $json.Decision }}"}},
+{"id":"done","name":"Done","type":"n8n-nodes-base.form","typeVersion":1,"position":[1100,0],"webhookId":"yt-done-form","parameters":{"operation":"completion","completionTitle":"Saved","completionMessage":"={{ $json.stdout }}","options":{}}}
+],"connections":{
+"Script Form":{"main":[[{"node":"Config","type":"main","index":0}]]},
+"Config":{"main":[[{"node":"Render","type":"main","index":0}]]},
+"Render":{"main":[[{"node":"Review","type":"main","index":0}]]},
+"Review":{"main":[[{"node":"Record Decision","type":"main","index":0}]]},
+"Record Decision":{"main":[[{"node":"Done","type":"main","index":0}]]}}}

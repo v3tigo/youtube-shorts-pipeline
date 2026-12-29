@@ -1,0 +1,9 @@
+config.json
+*.onnx
+*.bin
+*.ttf
+outputs/
+images/
+topics.txt
+last_run.txt
+__pycache__/

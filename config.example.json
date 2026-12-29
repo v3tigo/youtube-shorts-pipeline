@@ -1,0 +1,7 @@
+{
+  "telegram_token": "PASTE_BOT_TOKEN",
+  "chat_id": "PASTE_CHAT_ID",
+  "gemini_key": "PASTE_GEMINI_KEY",
+  "cloudflare_account_id": "",
+  "cloudflare_token": ""
+}
